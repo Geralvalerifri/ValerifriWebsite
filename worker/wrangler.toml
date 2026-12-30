@@ -1,0 +1,22 @@
+name = "valerifri-contacto"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Substituir pelos domínios reais onde o site estará alojado (separados por vírgula)
+ALLOWED_ORIGINS = "https://TEU-UTILIZADOR.github.io,https://valerifri.pt,https://www.valerifri.pt"
+TO_EMAIL = "geral@valerifri.pt"
+# Para testar antes de verificar o domínio no Resend, pode usar "Website Valerifri <onboarding@resend.dev>"
+FROM_EMAIL = "Website Valerifri <noreply@valerifri.pt>"
+# Mudar para "true" depois de verificar o domínio valerifri.pt no Resend
+SEND_CLIENT_CONFIRMATION = "false"
+
+# Opcional: associar um KV Namespace para tickets sequenciais (VLF-2026-0001) e rate limiting por IP
+# [[kv_namespaces]]
+# binding = "TICKETS_KV"
+# id = "COLOCA_AQUI_O_ID_DO_KV"
+
+# IMPORTANTE: NUNCA coloques chaves secretas aqui!
+# Configurar na Cloudflare como Secret:
+#   wrangler secret put RESEND_API_KEY
+#   wrangler secret put TURNSTILE_SECRET_KEY

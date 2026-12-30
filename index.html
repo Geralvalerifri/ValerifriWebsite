@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valerifri - Instalação e Manutenção de Sistemas</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Cloudflare Turnstile (anti-spam) -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#25205d',
+                            red: '#c6202d',
+                            text: '#475569',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-brand-text font-sans antialiased bg-white selection:bg-brand-red selection:text-white">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100 transition-all">
+        <div class="hidden md:flex justify-end items-center px-6 py-2 bg-gray-50/80 border-b border-gray-100 text-sm font-semibold">
+            <a href="tel:+351968475456" class="text-brand-blue hover:text-brand-red transition mr-6 flex items-center gap-2">
+                <i data-lucide="phone" class="w-4 h-4 text-brand-red"></i>+351 968 475 456
+            </a>
+            <a href="mailto:geral@valerifri.pt" class="text-brand-blue hover:text-brand-red transition mr-6 flex items-center gap-2">
+                <i data-lucide="mail" class="w-4 h-4 text-brand-red"></i>geral@valerifri.pt
+            </a>
+            <div class="flex items-center gap-3 border-l border-gray-200 pl-4">
+                <a href="https://www.instagram.com/valerifri/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Valerifri" class="text-brand-blue hover:text-brand-red transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/valerifri" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Valerifri" class="text-brand-blue hover:text-brand-red transition">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
+            <a href="#" class="flex items-center hover:opacity-90 transition">
+                <img src="assets/logo.png" alt="Valerifri Logo" class="h-10 md:h-14 w-auto">
+            </a>
+            
+            <nav class="hidden lg:flex items-center gap-8 font-bold text-brand-blue uppercase text-sm tracking-wide">
+                <a href="#sobre" class="hover:text-brand-red transition">Sobre Nós</a>
+                <a href="#servicos" class="hover:text-brand-red transition">Serviços</a>
+                <a href="#portfolio" class="hover:text-brand-red transition">Portfólio</a>
+                <a href="#diferenciais" class="hover:text-brand-red transition">Diferenciais</a>
+                <a href="#contactos" class="hover:text-brand-red transition">Contactos</a>
+            </nav>
+
+            <div class="hidden lg:flex items-center">
+                <a href="#contactos" class="bg-brand-blue text-white px-8 py-3.5 rounded-full font-bold uppercase text-sm hover:bg-brand-blue/90 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                    Pedir Orçamento
+                </a>
+            </div>
+
+            <button id="mobile-menu-button" class="lg:hidden text-brand-blue hover:text-brand-red transition p-2">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 p-6 shadow-2xl absolute w-full left-0 origin-top">
+            <div class="flex flex-col gap-6 font-bold text-brand-blue uppercase text-sm tracking-wide">
+                <a href="#sobre" class="mobile-link hover:text-brand-red transition">Sobre Nós</a>
+                <a href="#servicos" class="mobile-link hover:text-brand-red transition">Serviços</a>
+                <a href="#portfolio" class="mobile-link hover:text-brand-red transition">Portfólio</a>
+                <a href="#diferenciais" class="mobile-link hover:text-brand-red transition">Diferenciais</a>
+                <a href="#contactos" class="mobile-link hover:text-brand-red transition">Contactos</a>
+                <hr class="border-gray-100">
+                <a href="tel:+351968475456" class="text-brand-blue flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> +351 968 475 456</a>
+                <a href="mailto:geral@valerifri.pt" class="text-brand-blue flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> geral@valerifri.pt</a>
+                <div class="flex items-center gap-4 pt-1">
+                    <a href="https://www.instagram.com/valerifri/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Valerifri" class="text-brand-blue hover:text-brand-red transition flex items-center gap-1.5 text-xs">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> Instagram
+                    </a>
+                    <a href="https://www.linkedin.com/in/valerifri" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Valerifri" class="text-brand-blue hover:text-brand-red transition flex items-center gap-1.5 text-xs">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn
+                    </a>
+                </div>
+                <a href="#contactos" class="mobile-link bg-brand-blue text-white text-center px-6 py-4 rounded-xl font-bold mt-2 shadow-md">Pedir Orçamento</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-12 md:pt-20 pb-20 md:pb-32 overflow-hidden bg-brand-light/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-12 items-stretch">
+                
+                <!-- Text Content -->
+                <div class="lg:col-span-7 space-y-8 flex flex-col">
+                    <div class="inline-flex">
+                        <span class="px-5 py-2 rounded-full border-2 border-brand-blue text-brand-blue text-sm md:text-base font-bold tracking-wide">
+                            Conforto, eficiência e confiança
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-brand-blue tracking-tight leading-[1.2]">
+                        Instalação e manutenção de <span class="text-brand-red">Sistemas</span> de climatização, ventilação e refrigeração
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-brand-text leading-relaxed max-w-2xl">
+                        A Valerifri atua nas áreas de AVAC, climatização, ventilação e refrigeração, com especialização em soluções para hotelaria, restauração e espaços profissionais. Asseguramos a instalação, manutenção e assistência técnica dos equipamentos, adaptando cada solução às características e necessidades de cada espaço. No setor doméstico, disponibilizamos também serviços de instalação, manutenção e reparação de sistemas de ar condicionado.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4 mt-auto">
+                        <a href="#contactos" class="bg-brand-blue text-white px-8 py-4 rounded-xl font-bold text-center hover:bg-brand-blue/90 hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                            Pedir orçamento
+                        </a>
+                        <a href="#portfolio" class="bg-white text-brand-blue border-2 border-brand-blue px-8 py-4 rounded-xl font-bold text-center hover:bg-brand-blue hover:text-white transition-all transform hover:-translate-y-0.5">
+                            Ver obras realizadas
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Illustration & Certificate -->
+                <div class="lg:col-span-5 flex flex-col mt-4 lg:mt-0">
+                    <!-- AC Illustration -->
+                    <div class="relative w-full lg:flex-grow flex items-center justify-center mb-8 lg:mb-0">
+                        <img src="assets/ValerifriIcon.jpeg" alt="Ilustração de instalação e manutenção de sistemas AVAC, climatização, ventilação e refrigeração Valerifri" class="w-full max-w-md lg:max-w-full h-auto max-h-[420px] object-contain mix-blend-multiply">
+                    </div>
+
+                    <!-- Certificates aligned at bottom -->
+                    <div class="flex items-center justify-start gap-3 sm:gap-4 lg:mt-auto pt-4 pb-1 flex-nowrap">
+                        <div class="flex items-center gap-2.5 min-w-0 shrink">
+                            <img src="assets/certif.jpg" alt="Certificado CertiF" class="h-11 sm:h-12 xl:h-14 w-auto object-contain mix-blend-multiply shrink-0">
+                            <span class="text-[11px] xl:text-xs font-bold text-brand-blue leading-tight max-w-[120px] xl:max-w-[135px]">Empresa certificada pela CertiF<br>SAC 575-2015</span>
+                        </div>
+                        <span class="h-11 sm:h-12 w-px bg-gray-200 shrink-0" aria-hidden="true"></span>
+                        <img src="assets/ImpicIcon.jpeg" alt="IMPIC - Instituto dos Mercados Públicos do Imobiliário e da Construção" class="h-12 sm:h-14 xl:h-16 w-auto max-w-[48%] xl:max-w-[50%] object-contain mix-blend-multiply shrink-0">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre a Valerifri -->
+    <section id="sobre" class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="px-5 py-2 rounded-full border-2 border-brand-blue text-brand-blue text-sm font-bold uppercase tracking-wide">
+                    Sobre a Valerifri
+                </span>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-stretch">
+                
+                <!-- Coluna Esquerda: Texto Principal, Missão, Visão -->
+                <div class="space-y-10">
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-brand-blue tracking-tight">
+                        Experiência que acompanha cada projeto
+                    </h2>
+                    
+                    <div class="space-y-6 text-brand-text text-base sm:text-lg leading-relaxed">
+                        <p>A Valerifri conta com mais de duas décadas de experiência, com especial atuação no setor da hotelaria, restauração e espaços profissionais.</p>
+                        <p>Desenvolvemos soluções de AVAC, climatização e equipamentos para hotelaria e cozinhas industriais, adaptadas às necessidades de cada projeto, desde a instalação à manutenção e assistência técnica. No setor doméstico, asseguramos também a instalação, manutenção e reparação de sistemas de ar condicionado.</p>
+                        <p>Mais do que fornecer e instalar equipamentos, procuramos compreender cada projeto e encontrar soluções eficientes, fiáveis e adequadas a cada espaço. Trabalhamos com marcas de referência, aliando experiência, conhecimento técnico e um acompanhamento próximo em cada etapa.</p>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-8 pt-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-brand-red mb-4">Missão</h3>
+                            <p class="text-sm leading-relaxed text-brand-text">Disponibilizar soluções de climatização, ventilação e refrigeração adaptadas às necessidades de cada cliente e espaço, aliando conhecimento técnico, qualidade e eficiência. Procuramos acompanhar cada projeto de forma próxima, desde a escolha da solução à sua manutenção.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-brand-red mb-4">Visão</h3>
+                            <p class="text-sm leading-relaxed text-brand-text">Crescer de forma sustentada, acompanhando a evolução do setor e das tecnologias, mantendo a proximidade com os clientes e consolidando a Valerifri como uma empresa de confiança e referência nas áreas em que atua.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Valores -->
+                <div class="bg-brand-light/50 p-8 sm:p-10 rounded-3xl border border-gray-100 h-full flex flex-col justify-center">
+                    <h3 class="text-3xl font-black text-brand-red mb-10">Os nossos valores</h3>
+                    <div class="space-y-8">
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-blue mb-2">Proximidade</h4>
+                            <p class="text-sm leading-relaxed text-brand-text">Valorizamos relações de confiança e duradouras, tanto com os nossos clientes como dentro da nossa equipa.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-blue mb-2">Rigor e compromisso</h4>
+                            <p class="text-sm leading-relaxed text-brand-text">Trabalhamos com responsabilidade e atenção a cada detalhe, procurando cumprir aquilo a que nos comprometemos.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-blue mb-2">Conhecimento e experiência</h4>
+                            <p class="text-sm leading-relaxed text-brand-text">A experiência adquirida ao longo dos anos é uma das bases do nosso trabalho, complementada pela procura constante de conhecimento e evolução.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-blue mb-2">Eficiência e sustentabilidade</h4>
+                            <p class="text-sm leading-relaxed text-brand-text">Procuramos aconselhar soluções que conciliam conforto e desempenho com um consumo energético mais reduzido e benefícios a longo prazo.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-brand-blue mb-2">Espírito de equipa</h4>
+                            <p class="text-sm leading-relaxed text-brand-text">Acreditamos na entreajuda, na confiança e no trabalho conjunto. É esta proximidade que faz da Valerifri uma equipa unida e nos permite responder de forma mais eficaz aos desafios de cada projeto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços Especializados -->
+    <section id="servicos" class="py-24 md:py-32 bg-gray-50/50 relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-red/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-brand-blue/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 text-brand-blue text-xs font-bold uppercase tracking-widest shadow-sm mb-6">
+                    <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+                    Serviços Especializados
+                </span>
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-black text-brand-blue tracking-tight leading-[1.3] mb-6">
+                    Competências Técnicas e <br class="hidden md:block" />
+                    <span class="text-brand-red">Âmbitos de Trabalho</span>
+                </h2>
+                <p class="text-lg md:text-xl text-brand-text font-medium text-brand-text/80">
+                    Soluções técnicas para hotelaria, espaços profissionais e domésticos
+                </p>
+            </div>
+
+            <!-- Hotelaria Cards Grid -->
+            <div class="mb-16">
+                <div class="flex items-center gap-4 mb-10">
+                    <h3 class="text-2xl font-black text-brand-blue uppercase tracking-wide">Hotelaria & Espaços Profissionais</h3>
+                    <div class="h-px bg-gray-200 flex-grow"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-brand-blue/5 text-brand-blue rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                            <i data-lucide="thermometer-sun" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-brand-blue mb-2">Climatização e AVAC</h4>
+                        <p class="text-brand-text/70 mb-6 font-medium italic">Sistemas adaptados às características e exigências de cada espaço.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Climatização de espaços comerciais e hoteleiros</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Controlo de temperatura e conforto</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Eficiência energética</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Instalação, manutenção e assistência</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-brand-blue/5 text-brand-blue rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                            <i data-lucide="wind" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-brand-blue mb-2">Ventilação</h4>
+                        <p class="text-brand-text/70 mb-6 font-medium italic">Renovação e qualidade do ar nos diferentes espaços profissionais.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Renovação do ar interior</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Extração e exaustão</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Qualidade do ar</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Instalação, manutenção e assistência</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-brand-blue/5 text-brand-blue rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                            <i data-lucide="snowflake" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-brand-blue mb-2">Refrigeração</h4>
+                        <p class="text-brand-text/70 mb-6 font-medium italic">Sistemas de refrigeração para as necessidades da hotelaria e outros espaços.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Frio para conservação de alimentos</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Equipamentos e sistemas de refrigeração</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Funcionamento fiável e contínuo</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Instalação, manutenção e assistência</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-14 h-14 bg-brand-blue/5 text-brand-blue rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-blue group-hover:text-white transition-colors">
+                            <i data-lucide="chef-hat" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-brand-blue mb-2">Equipamentos para Hotelaria</h4>
+                        <p class="text-brand-text/70 mb-6 font-medium italic">Equipamentos para hotelaria, restauração e pastelaria.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Cozinhas profissionais</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Equipamentos de restauração</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Equipamentos para pastelaria</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-red shrink-0 mt-0.5"></i>
+                                <span class="text-brand-blue font-semibold text-sm">Instalação, manutenção e assistência</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doméstico Section (Wide Card) -->
+            <div>
+                <div class="flex items-center gap-4 mb-10">
+                    <h3 class="text-2xl font-black text-brand-blue uppercase tracking-wide">Doméstico</h3>
+                    <div class="h-px bg-gray-200 flex-grow"></div>
+                </div>
+
+                <div class="bg-brand-blue rounded-3xl p-8 md:p-12 shadow-2xl overflow-hidden relative">
+                    <!-- Background pattern for the card -->
+                    <div class="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
+                        <i data-lucide="home" class="w-64 h-64 text-white"></i>
+                    </div>
+
+                    <div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <div class="w-14 h-14 bg-white/10 text-white rounded-2xl flex items-center justify-center mb-6">
+                                <i data-lucide="home" class="w-7 h-7"></i>
+                            </div>
+                            <h4 class="text-3xl md:text-4xl font-black text-white mb-4">Setor Doméstico</h4>
+                            <p class="text-brand-light/80 text-lg leading-relaxed italic mb-8">
+                                Ar condicionado para habitações, com a solução certa para cada casa.
+                            </p>
+                            
+                            <a href="#contactos" class="inline-flex items-center gap-3 bg-white text-brand-blue px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-red hover:text-white transition-all duration-300 shadow-lg group">
+                                <span>Pedir um orçamento</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                        
+                        <div>
+                            <ul class="space-y-6 bg-white/5 p-8 rounded-2xl border border-white/10 backdrop-blur-sm">
+                                <li class="flex items-start gap-4">
+                                    <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-red shrink-0"></i>
+                                    <span class="text-white font-medium text-lg">Ar condicionado para casas e apartamentos</span>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-red shrink-0"></i>
+                                    <span class="text-white font-medium text-lg">Conforto e eficiência energética</span>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-red shrink-0"></i>
+                                    <span class="text-white font-medium text-lg">Escolha da solução mais adequada</span>
+                                </li>
+                                <li class="flex items-start gap-4">
+                                    <i data-lucide="check-circle-2" class="w-6 h-6 text-brand-red shrink-0"></i>
+                                    <span class="text-white font-medium text-lg">Instalação, manutenção e reparação</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Portfólio -->
+    <section id="portfolio" class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+                <div class="space-y-6">
+                    <span class="inline-block px-5 py-2 rounded-full border-2 border-brand-blue text-brand-blue text-sm font-bold uppercase tracking-wide">
+                        Os Nossos Projetos
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-brand-red tracking-tight">
+                        Portfólio de Obras e Instalações
+                    </h2>
+                    <p class="text-lg text-brand-text max-w-2xl">
+                        Consulte algumas das intervenções executadas pela empresa
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-4 font-bold text-sm tracking-wide" id="portfolio-filters">
+                    <button type="button" data-filter="todos" class="text-brand-red border-b-2 border-brand-red pb-1 transition">TODOS</button>
+                    <button type="button" data-filter="hotelaria" class="text-brand-blue hover:text-brand-red transition pb-1">HOTELARIA</button>
+                    <button type="button" data-filter="domesticos" class="text-brand-blue hover:text-brand-red transition pb-1">DOMÉSTICOS</button>
+                </div>
+            </div>
+
+            <!-- Grelha -->
+            <div class="grid md:grid-cols-2 gap-10" id="portfolio-grid">
+                <!-- Projeto 1 -->
+                <div class="group" data-category="hotelaria">
+                    <div class="aspect-[4/3] bg-gray-200 rounded-3xl overflow-hidden mb-6 relative shadow-md select-none" data-carousel>
+                        <!-- Slides -->
+                        <div class="flex w-full h-full transition-transform duration-500 ease-out" data-carousel-track>
+                            <img src="assets/Residence%20Tower/1.jpeg" alt="Obra Residence Tower — Condutas de ventilação e tubagem AVAC (1/3)" class="w-full h-full object-cover object-center shrink-0" draggable="false">
+                            <img src="assets/Residence%20Tower/2.jpeg" alt="Obra Residence Tower — Ligação de condutas AVAC (2/3)" class="w-full h-full object-cover object-center shrink-0" draggable="false">
+                            <img src="assets/Residence%20Tower/3.jpeg" alt="Obra Residence Tower — Unidade interior e ligações AVAC (3/3)" class="w-full h-full object-cover object-center shrink-0" draggable="false">
+                        </div>
+
+                        <!-- Contador -->
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-brand-blue/80 text-white text-[11px] font-bold backdrop-blur-sm" data-carousel-counter>1 / 3</span>
+
+                        <!-- Botões Anterior / Seguinte -->
+                        <button type="button" aria-label="Foto anterior" data-carousel-prev class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-brand-blue shadow-md flex items-center justify-center transition opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <button type="button" aria-label="Próxima foto" data-carousel-next class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-brand-blue shadow-md flex items-center justify-center transition opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+
+                        <!-- Indicadores -->
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-sm">
+                            <button type="button" aria-label="Ir para foto 1" data-carousel-dot="0" class="w-2.5 h-2.5 rounded-full bg-white transition-all"></button>
+                            <button type="button" aria-label="Ir para foto 2" data-carousel-dot="1" class="w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all"></button>
+                            <button type="button" aria-label="Ir para foto 3" data-carousel-dot="2" class="w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all"></button>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-blue mb-1">Residence Tower</h4>
+                    <p class="text-sm text-brand-text mb-3 italic">Vila-Boa | 2026</p>
+                    <p class="text-sm text-brand-text mb-6">Instalação de AVAC</p>
+                </div>
+
+                <!-- Projeto 2 -->
+                <div class="group" data-category="domesticos">
+                    <div class="aspect-[4/3] bg-gray-200 rounded-3xl overflow-hidden mb-6 relative shadow-md select-none" data-carousel>
+                        <!-- Slides -->
+                        <div class="flex w-full h-full transition-transform duration-500 ease-out" data-carousel-track>
+                            <img src="assets/Casa%201/Montagem%20interior.jpeg" alt="Montagem interior de ar condicionado Mitsubishi Electric (1/4)" class="w-full h-full object-cover object-[center_25%] shrink-0" draggable="false">
+                            <img src="assets/Casa%201/Montagem%20interior%202.jpeg" alt="Preparação da unidade interior Mitsubishi Electric (2/4)" class="w-full h-full object-cover object-center shrink-0" draggable="false">
+                            <img src="assets/Casa%201/Montagem%20exterior.jpeg" alt="Montagem da unidade exterior de ar condicionado (3/4)" class="w-full h-full object-cover object-[center_30%] shrink-0" draggable="false">
+                            <img src="assets/Casa%201/Montagem%20exterior%202.jpeg" alt="Unidade exterior Mitsubishi Electric instalada (4/4)" class="w-full h-full object-cover object-[center_35%] shrink-0" draggable="false">
+                        </div>
+
+                        <!-- Contador -->
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-brand-blue/80 text-white text-[11px] font-bold backdrop-blur-sm" data-carousel-counter>1 / 4</span>
+
+                        <!-- Botões Anterior / Seguinte -->
+                        <button type="button" aria-label="Foto anterior" data-carousel-prev class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-brand-blue shadow-md flex items-center justify-center transition opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <button type="button" aria-label="Próxima foto" data-carousel-next class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-brand-blue shadow-md flex items-center justify-center transition opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+
+                        <!-- Indicadores -->
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/30 backdrop-blur-sm">
+                            <button type="button" aria-label="Ir para foto 1" data-carousel-dot="0" class="w-2.5 h-2.5 rounded-full bg-white transition-all"></button>
+                            <button type="button" aria-label="Ir para foto 2" data-carousel-dot="1" class="w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all"></button>
+                            <button type="button" aria-label="Ir para foto 3" data-carousel-dot="2" class="w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all"></button>
+                            <button type="button" aria-label="Ir para foto 4" data-carousel-dot="3" class="w-2 h-2 rounded-full bg-white/50 hover:bg-white/80 transition-all"></button>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-bold text-brand-blue mb-1">Casa familiar</h4>
+                    <p class="text-sm text-brand-text mb-3 italic">Barcelos - 2026</p>
+                    <p class="text-sm text-brand-text mb-6">Substituição de Ar Condicionado</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section id="diferenciais" class="py-20 md:py-32 bg-brand-light/30 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 space-y-6">
+                <span class="inline-block px-5 py-2 rounded-full border-2 border-brand-blue text-brand-blue text-sm font-bold uppercase tracking-wide">
+                    O Nosso Compromisso
+                </span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-brand-blue tracking-tight">
+                    Experiência, Rigor e Confiança
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12 lg:gap-16 mb-24">
+                
+                <div class="text-center md:text-left flex flex-col items-center md:items-start">
+                    <div class="mb-6 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                        <i data-lucide="wrench" class="w-10 h-10 text-brand-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-red mb-4">Técnicos Credenciados</h3>
+                    <p class="text-brand-text leading-relaxed">
+                        Intervenções realizadas por técnicos devidamente credenciados para a manutenção de equipamentos de climatização e refrigeração.
+                    </p>
+                </div>
+
+                <div class="text-center md:text-left flex flex-col items-center md:items-start">
+                    <div class="mb-6 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                        <i data-lucide="truck" class="w-10 h-10 text-brand-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-red mb-4">Assistência Preparada</h3>
+                    <p class="text-brand-text leading-relaxed">
+                        As nossas equipas dispõem de ferramentas de diagnóstico e de peças de utilização corrente, permitindo identificar problemas e, sempre que possível, resolver as situações no próprio local.
+                    </p>
+                </div>
+
+                <div class="text-center md:text-left flex flex-col items-center md:items-start">
+                    <div class="mb-6 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                        <i data-lucide="clipboard-check" class="w-10 h-10 text-brand-blue"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-red mb-4">Intervenção com Rigor</h3>
+                    <p class="text-brand-text leading-relaxed">
+                        Cada intervenção é realizada com atenção ao diagnóstico, à resolução do problema e ao correto funcionamento do equipamento, procurando garantir uma assistência eficiente e duradoura.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Marcas -->
+            <div class="text-center pt-10" id="marcas">
+                <h4 class="text-xl font-bold text-brand-text/60 mb-10">Algumas das marcas com que trabalhamos</h4>
+                
+                <!-- Grelha de logótipos/marcas -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-4 justify-center items-center">
+                    
+                    <!-- Mitsubishi -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/mitsubishielectric.com" alt="Mitsubishi" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Mitsubishi</span>
+                    </div>
+                    <!-- Samsung -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/samsung.com" alt="Samsung" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Samsung</span>
+                    </div>
+                    <!-- Daikin -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/daikin.com" alt="Daikin" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Daikin</span>
+                    </div>
+                    <!-- Daitsu -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/daitsu.es" alt="Daitsu" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Daitsu</span>
+                    </div>
+                    <!-- Fujitsu -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/fujitsu.com" alt="Fujitsu" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Fujitsu</span>
+                    </div>
+                    <!-- Jimo -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/jimo.pt" alt="Jimo" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Jimo</span>
+                    </div>
+                    <!-- Silko -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/silko.it" alt="Silko" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Silko</span>
+                    </div>
+                    <!-- Electrolux -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/electrolux.com" alt="Electrolux" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Electrolux</span>
+                    </div>
+                    <!-- Sammic -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/sammic.com" alt="Sammic" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Sammic</span>
+                    </div>
+                    <!-- Cambro -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/cambro.com" alt="Cambro®" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Cambro®</span>
+                    </div>
+                    <!-- FRIEMO -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/friemo.pt" alt="FRIEMO" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">FRIEMO</span>
+                    </div>
+                    <!-- Olitrem -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/olitrem.com" alt="Olitrem" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Olitrem</span>
+                    </div>
+                    <!-- Pecomark -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/pecomark.com" alt="Pecomark" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Pecomark</span>
+                    </div>
+                    <!-- General -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/fujitsu-general.com" alt="General" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">General</span>
+                    </div>
+                    <!-- UDEX -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/udex.pt" alt="UDEX" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">UDEX</span>
+                    </div>
+                    <!-- Termax -->
+                    <div class="h-16 bg-white border border-gray-100 rounded-xl flex items-center justify-center p-3 shadow-sm hover:border-brand-blue/30 transition group relative">
+                        <img src="https://logo.clearbit.com/termax.pt" alt="Termax" class="max-h-full max-w-full object-contain grayscale hover:grayscale-0 transition-all duration-300" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <span class="font-bold text-xs text-brand-blue group-hover:text-brand-red transition hidden text-center w-full">Termax</span>
+                    </div>
+                </div>
+
+                <p class="mt-12 text-[11px] text-brand-text/50 max-w-2xl mx-auto italic">
+                    * Todas as marcas e logótipos apresentados são propriedade dos respetivos detentores e são utilizados neste site apenas para efeitos de identificação técnica e comercial.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contactos / Orçamentos -->
+    <section id="contactos" class="py-20 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <span class="inline-block px-5 py-2 rounded-full border-2 border-brand-blue text-brand-blue text-sm font-bold uppercase tracking-wide mb-6">
+                    Orçamentos e Contactos
+                </span>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-brand-blue tracking-tight max-w-xl mb-6">
+                    Fale connosco sobre o seu projeto
+                </h2>
+                <p class="text-lg text-brand-text max-w-2xl leading-relaxed">
+                    Tem um projeto em mente ou necessita de assistência técnica? Envie-nos o seu pedido através do formulário. Analisaremos as suas necessidades e entraremos em contacto para encontrar a solução mais adequada.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-stretch">
+                
+                <!-- Coluna Esquerda: Contactos Diretos -->
+                <div class="lg:col-span-5 flex flex-col gap-5">
+                    <div class="bg-brand-light/50 border border-gray-100 p-6 rounded-3xl flex items-start gap-4 hover:border-brand-blue/30 transition">
+                        <i data-lucide="phone-call" class="w-7 h-7 text-brand-red shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-brand-blue text-lg mb-1">Linha de Assistência</h4>
+                            <a href="tel:+351968475456" class="text-xl font-black text-brand-blue hover:text-brand-red transition">+351 968475456</a>
+                            <br>
+                            <a href="tel:+351253131461" class="text-xl font-black text-brand-blue hover:text-brand-red transition">+351 253131461</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-light/50 border border-gray-100 p-6 rounded-3xl flex items-start gap-4 hover:border-brand-blue/30 transition">
+                        <i data-lucide="mail" class="w-7 h-7 text-brand-red shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-brand-blue text-lg mb-1">Correio Eletrónico Geral</h4>
+                            <a href="mailto:geral@valerifri.pt" class="text-lg font-bold text-brand-blue hover:text-brand-red transition">geral@valerifri.pt</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-light/50 border border-gray-100 p-6 rounded-3xl flex items-start gap-4 hover:border-brand-blue/30 transition">
+                        <i data-lucide="clock" class="w-7 h-7 text-brand-red shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-brand-blue text-lg mb-1">Horário Comercial</h4>
+                            <p class="text-brand-text font-medium">Segunda a sexta: 09:00 – 18:00</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-light/50 border border-gray-100 p-6 rounded-3xl flex items-start gap-4 hover:border-brand-blue/30 transition">
+                        <i data-lucide="map-pin" class="w-7 h-7 text-brand-red shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-brand-blue text-lg mb-1">Morada</h4>
+                            <p class="text-brand-text font-medium leading-relaxed">
+                                Rua da Ribeira, nº 114, Fração A<br>
+                                4750-542 Lijó, Barcelos
+                            </p>
+                            <a href="https://maps.app.goo.gl/2PkCZLw2cNiiD8FS7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-bold text-brand-red hover:text-brand-blue transition mt-2">
+                                <span>Abrir no Google Maps</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mini Mapa -->
+                    <div class="relative bg-brand-light/50 border border-gray-100 rounded-3xl overflow-hidden shadow-sm hover:border-brand-blue/30 transition w-full flex-grow" style="min-height: 260px;">
+                        <iframe
+                            title="Localização do Armazém Valerifri - Lijó, Barcelos"
+                            src="https://maps.google.com/maps?q=41.565490,-8.620193&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                            width="100%"
+                            height="100%"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; min-height: 260px; border: 0; display: block;"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Formulário -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="bg-white border border-gray-200 border-dashed rounded-3xl p-8 sm:p-10 shadow-sm relative h-full flex flex-col justify-between">
+                        <div class="absolute -top-3 -left-3 -right-3 -bottom-3 border border-brand-blue border-dashed rounded-[32px] opacity-20 pointer-events-none"></div>
+
+                        <!-- Honeypot anti-spam (invisível para humanos) -->
+                        <div class="hidden" aria-hidden="true">
+                            <label for="form-website">Não preencher</label>
+                            <input id="form-website" type="text" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        
+                        <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="form-nome" class="block text-sm font-bold text-brand-blue mb-2">Nome de contacto*</label>
+                                <input id="form-nome" type="text" name="nome" required maxlength="120" placeholder="Seu nome" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition bg-brand-light/50">
+                            </div>
+                            <div>
+                                <label for="form-empresa" class="block text-sm font-bold text-brand-blue mb-2">Empresa/Particular</label>
+                                <input id="form-empresa" type="text" name="empresa" maxlength="120" placeholder="Nome do espaço" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition bg-brand-light/50">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="form-telefone" class="block text-sm font-bold text-brand-blue mb-2">Contacto telefónico*</label>
+                                <input id="form-telefone" type="tel" name="telefone" required maxlength="40" placeholder="ex: 910 000 000" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition bg-brand-light/50">
+                            </div>
+                            <div>
+                                <label for="form-email" class="block text-sm font-bold text-brand-blue mb-2">E-mail*</label>
+                                <input id="form-email" type="email" name="email" required maxlength="160" placeholder="exemplo@xxxxx.xx" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition bg-brand-light/50">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-bold text-brand-blue mb-3">Tipo de Serviço*</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="radio" name="servico" value="Instalação" required class="w-4 h-4 text-brand-blue accent-brand-blue bg-white border-gray-300 focus:ring-brand-blue">
+                                        <span class="text-sm text-brand-text group-hover:text-brand-blue transition">Instalação</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="radio" name="servico" value="Manutenção" class="w-4 h-4 text-brand-blue accent-brand-blue bg-white border-gray-300 focus:ring-brand-blue">
+                                        <span class="text-sm text-brand-text group-hover:text-brand-blue transition">Manutenção</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="radio" name="servico" value="Reparação / Assistência Técnica" class="w-4 h-4 text-brand-blue accent-brand-blue bg-white border-gray-300 focus:ring-brand-blue">
+                                        <span class="text-sm text-brand-text group-hover:text-brand-blue transition">Reparação / Assistência Técnica</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="radio" name="servico" value="Orçamento" class="w-4 h-4 text-brand-blue accent-brand-blue bg-white border-gray-300 focus:ring-brand-blue">
+                                        <span class="text-sm text-brand-text group-hover:text-brand-blue transition">Orçamento</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="radio" name="servico" value="Outro" class="w-4 h-4 text-brand-blue accent-brand-blue bg-white border-gray-300 focus:ring-brand-blue">
+                                        <span class="text-sm text-brand-text group-hover:text-brand-blue transition">Outro</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-brand-blue mb-3">Área de Serviço*</label>
+                                <div class="space-y-2">
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="radio" name="area" value="Hotelaria e espaços profissionais" required class="w-4 h-4 text-brand-blue accent-brand-blue bg-white border-gray-300 focus:ring-brand-blue">
+                                        <span class="text-sm text-brand-text group-hover:text-brand-blue transition">Hotelaria e espaços profissionais</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="radio" name="area" value="Setor doméstico" class="w-4 h-4 text-brand-blue accent-brand-blue bg-white border-gray-300 focus:ring-brand-blue">
+                                        <span class="text-sm text-brand-text group-hover:text-brand-blue transition">Setor doméstico</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 cursor-pointer group">
+                                        <input type="radio" name="area" value="Outro" class="w-4 h-4 text-brand-blue accent-brand-blue bg-white border-gray-300 focus:ring-brand-blue">
+                                        <span class="text-sm text-brand-text group-hover:text-brand-blue transition">Outro</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="form-localizacao" class="block text-sm font-bold text-brand-blue mb-2">Localização do espaço/ Morada*</label>
+                            <input id="form-localizacao" type="text" name="localizacao" required maxlength="200" placeholder="ex: Braga, Porto, Lisboa" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition bg-brand-light/50">
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="form-descricao" class="block text-sm font-bold text-brand-blue mb-2">Descrição do Pedido*</label>
+                            <textarea id="form-descricao" name="descricao" required maxlength="3000" rows="4" placeholder="Indique pormenores: Necessito de assistência num equipamento de refrigeração" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none transition bg-brand-light/50 resize-none"></textarea>
+                        </div>
+
+                        <!-- Cloudflare Turnstile (substituir pela Site Key pública — NÃO é secreta) -->
+                        <div class="mb-6 flex justify-center sm:justify-start">
+                            <div class="cf-turnstile" data-sitekey="COLOCA_AQUI_A_SITE_KEY_TURNSTILE" data-theme="light"></div>
+                        </div>
+
+                        <!-- Mensagem de estado / Ticket -->
+                        <div id="form-status" class="hidden mb-4 rounded-xl p-4 text-sm font-medium" role="status" aria-live="polite"></div>
+
+                        <button id="form-submit-btn" type="submit" class="w-full bg-brand-blue text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-blue/90 hover:shadow-lg transition-all transform hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none">
+                            Enviar Pedido
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white text-brand-blue py-12 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <img src="assets/logo.png" alt="Valerifri" class="h-10">
+                <p class="text-sm text-brand-text/70">&copy; 2026 Valerifri. Todos os direitos reservados.</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
+                <div class="flex items-center gap-3">
+                    <a href="https://www.instagram.com/valerifri/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Valerifri" class="w-9 h-9 rounded-full bg-brand-light flex items-center justify-center text-brand-blue hover:bg-brand-red hover:text-white transition">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/valerifri" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Valerifri" class="w-9 h-9 rounded-full bg-brand-light flex items-center justify-center text-brand-blue hover:bg-brand-red hover:text-white transition">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+                <a href="#" class="text-brand-text/70 hover:text-brand-red transition">Política de Privacidade</a>
+                <a href="#" class="text-brand-text/70 hover:text-brand-red transition">Termos e Condições</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Init Icons and Scripts -->
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Portfolio Carousels
+        document.querySelectorAll('[data-carousel]').forEach(carousel => {
+            const track = carousel.querySelector('[data-carousel-track]');
+            const slides = track ? track.children : [];
+            const prevBtn = carousel.querySelector('[data-carousel-prev]');
+            const nextBtn = carousel.querySelector('[data-carousel-next]');
+            const dots = carousel.querySelectorAll('[data-carousel-dot]');
+            const counter = carousel.querySelector('[data-carousel-counter]');
+            const total = slides.length;
+            if (!track || total <= 1) return;
+
+            let current = 0;
+            let timer = null;
+            let touchStartX = 0;
+
+            const render = () => {
+                track.style.transform = `translateX(-${current * 100}%)`;
+                if (counter) counter.textContent = `${current + 1} / ${total}`;
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('bg-white', i === current);
+                    dot.classList.toggle('w-2.5', i === current);
+                    dot.classList.toggle('h-2.5', i === current);
+                    dot.classList.toggle('bg-white/50', i !== current);
+                    dot.classList.toggle('w-2', i !== current);
+                    dot.classList.toggle('h-2', i !== current);
+                });
+            };
+
+            const goTo = (index) => {
+                current = (index + total) % total;
+                render();
+                restartAuto();
+            };
+
+            const startAuto = () => {
+                if (timer) clearInterval(timer);
+                timer = setInterval(() => {
+                    current = (current + 1) % total;
+                    render();
+                }, 4500);
+            };
+
+            const stopAuto = () => {
+                if (timer) {
+                    clearInterval(timer);
+                    timer = null;
+                }
+            };
+
+            const restartAuto = () => {
+                stopAuto();
+                startAuto();
+            };
+
+            if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
+            if (nextBtn) nextBtn.addEventListener('click', () => goTo(current + 1));
+            dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+
+            carousel.addEventListener('mouseenter', stopAuto);
+            carousel.addEventListener('mouseleave', startAuto);
+
+            carousel.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                stopAuto();
+            }, { passive: true });
+
+            carousel.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 40) {
+                    goTo(diff < 0 ? current + 1 : current - 1);
+                } else {
+                    startAuto();
+                }
+            }, { passive: true });
+
+            render();
+            startAuto();
+        });
+
+        // Portfolio Filter
+        const filterButtons = document.querySelectorAll('#portfolio-filters [data-filter]');
+        const projectCards = document.querySelectorAll('#portfolio-grid > div');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+
+                filterButtons.forEach(b => {
+                    const isActive = b === btn;
+                    b.classList.toggle('text-brand-red', isActive);
+                    b.classList.toggle('border-b-2', isActive);
+                    b.classList.toggle('border-brand-red', isActive);
+                    b.classList.toggle('text-brand-blue', !isActive);
+                });
+
+                projectCards.forEach(card => {
+                    const matches = filter === 'todos' || card.dataset.category === filter;
+                    card.classList.toggle('hidden', !matches);
+                });
+            });
+        });
+
+        // Contact Form Submission (Cloudflare Worker + Resend + Tickets)
+        const WORKER_URL = 'https://COLOCA_AQUI_O_URL_DO_WORKER.workers.dev';
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+        const submitBtn = document.getElementById('form-submit-btn');
+
+        if (contactForm && formStatus && submitBtn) {
+            const formLoadedAt = Date.now();
+
+            const showStatus = (html, isError = false) => {
+                formStatus.innerHTML = html;
+                formStatus.className = isError
+                    ? 'mb-4 rounded-xl p-4 text-sm font-medium bg-red-50 text-red-700 border border-red-200'
+                    : 'mb-4 rounded-xl p-4 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+            };
+
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                formStatus.classList.add('hidden');
+
+                if (WORKER_URL.includes('COLOCA_AQUI')) {
+                    showStatus('Formulário pronto! Falta apenas configurar o URL do Cloudflare Worker e a Site Key do Turnstile (ver SETUP_FORMULARIO.md).', true);
+                    return;
+                }
+
+                const formData = new FormData(contactForm);
+                const turnstileToken = formData.get('cf-turnstile-response') || '';
+
+                if (!turnstileToken) {
+                    showStatus('Por favor, conclua a verificação de segurança (anti-spam) antes de enviar.', true);
+                    return;
+                }
+
+                const payload = {
+                    nome: formData.get('nome'),
+                    empresa: formData.get('empresa'),
+                    telefone: formData.get('telefone'),
+                    email: formData.get('email'),
+                    servico: formData.get('servico'),
+                    area: formData.get('area'),
+                    localizacao: formData.get('localizacao'),
+                    descricao: formData.get('descricao'),
+                    website: formData.get('website'),
+                    formLoadedAt,
+                    turnstileToken,
+                };
+
+                const originalText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'A enviar pedido...';
+
+                try {
+                    const res = await fetch(WORKER_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                    });
+
+                    const result = await res.json().catch(() => ({}));
+
+                    if (!res.ok || !result.ok) {
+                        throw new Error(result.error || 'Ocorreu um erro ao enviar o pedido.');
+                    }
+
+                    const ticket = result.ticket ? String(result.ticket) : '';
+                    const ticketEl = ticket
+                        ? ` Guarde o seu n.º de ticket para referência caso nos ligue: <strong class="font-black text-brand-blue">${ticket.replace(/[<>&"']/g, '')}</strong>.`
+                        : '';
+
+                    showStatus(`Pedido enviado com sucesso!${ticketEl}`, false);
+                    contactForm.reset();
+                    if (window.turnstile) window.turnstile.reset();
+                } catch (err) {
+                    showStatus(err.message || 'Não foi possível enviar o pedido. Tente novamente ou ligue-nos diretamente.', true);
+                    if (window.turnstile) window.turnstile.reset();
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
